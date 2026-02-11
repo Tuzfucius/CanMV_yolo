@@ -77,6 +77,7 @@ def main():
     parser.add_argument("--input_width", type=int, default=320, help='input_width')
     parser.add_argument("--input_height", type=int, default=320, help='input_height')
     parser.add_argument("--ptq_option", type=int, default=0, help='ptq_option:0,1,2,3,4,5')
+    parser.add_argument("--output", type=str, default=None, help='output kmodel file path (default: <model_base>_det.kmodel)')
 
     args = parser.parse_args()
 
@@ -171,10 +172,18 @@ def main():
 
     # kmodel
     kmodel = compiler.gencode_tobytes()
-    base,ext=os.path.splitext(args.model)
-    kmodel_name=base+".kmodel"
+    if args.output:
+        kmodel_name = args.output
+    else:
+        base,ext=os.path.splitext(args.model)
+        kmodel_name=base+"_det.kmodel"
+    # 确保输出目录存在
+    kmodel_dir = os.path.dirname(kmodel_name)
+    if kmodel_dir and not os.path.exists(kmodel_dir):
+        os.makedirs(kmodel_dir)
     with open(kmodel_name, 'wb') as f:
         f.write(kmodel)
+    print(f"\n[INFO] Kmodel saved to: {kmodel_name}")
 
     if os.path.exists("./tmp"):
         shutil.rmtree("./tmp")

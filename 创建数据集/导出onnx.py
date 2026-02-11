@@ -13,8 +13,10 @@ model.export(format="onnx", imgsz=320, simplify=True, opset=12)
 
 
 '''
-1. E:\littleCar2\CanMVProject\test_yolov5\classify 这个文件夹下进行cmd
+ONNX -> Kmodel 转换步骤（注意：检测模型必须使用 detect 目录下的脚本）：
+1. E:\littleCar2\CanMVProject\test_yolov5\detect 这个文件夹下进行cmd，test_yolov5是转换脚本包
 2. conda activate low_numpy (依赖包在里面)
-3. python to_kmodel.py --target k230 --model E:\littleCar2\CanMVProject\model\RGB_circle.onnx --dataset ../test --input_width 224 --input_height 224 --ptq_option 0
-
+3. python to_kmodel.py --target k230 --model E:\littleCar2\CanMVProject\model\RGB_circle.onnx --dataset ../test --input_width 320 --input_height 320 --ptq_option 0
+   输出文件：E:\littleCar2\CanMVProject\model\RGB_circle_det.kmodel
+   注意：input_width/height 必须与上面 imgsz 一致（320），使用 detect 脚本（mean=[0,0,0] std=[1,1,1]）
 '''
